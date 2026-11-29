@@ -6,9 +6,6 @@ psycopg2-binary>=2.9.0
 sqlalchemy-utils>=0.41.0
 redis>=4.5.0
 celery>=5.3.0
-setuptools>=78.1.1
-wheel>=0.46.2
-jaraco.context>=6.1.0
 opentelemetry-api
 opentelemetry-sdk
 opentelemetry-exporter-otlp
