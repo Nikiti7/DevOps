@@ -1,4 +1,4 @@
-FROM python:3.10
+FROM python:3.10-slim
 
 # set work directory
 WORKDIR /app
@@ -7,13 +7,13 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
+# install system dependencies if needed (e.g. build-essential for psycopg2 if binary isn't used)
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libpq-dev && rm -rf /var/lib/apt/lists/*
+
 # install pip and dependencies
 RUN pip install --no-cache-dir --upgrade pip
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-
-# Перезаписываем системные и установленные пакеты поверх всего
-RUN pip install --no-cache-dir --ignore-installed --upgrade "setuptools>=78.1.1" "wheel>=0.46.2" "jaraco.context>=6.1.0"
 
 # COPY rest of the project files
 COPY . .
