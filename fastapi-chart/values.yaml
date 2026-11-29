@@ -1,0 +1,44 @@
+replicaCount: 2
+
+image:
+  repository: fastapi-app
+  pullPolicy: IfNotPresent
+  tag: latest
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext: {}
+securityContext: {}
+
+service:
+  type: ClusterIP
+  port: 8000
+
+ingress:
+  enabled: false
+
+resources: {}
+autoscaling:
+  enabled: false
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+workingDir: /app
+
+env:
+  DATABASE_URL: "postgresql://postgres:SuEtt4y7gmFt7j5TdDPZNJTD2FUDYXaiWjYYMOOv8Iz2soIxyuI08Qn2wmeyQLz@postgres-cluster-rw:5432/app_db"
+  BROKER_URL: "redis://redis:6379/0"
+  RESULT_BACKEND: "redis://redis:6379/0"

@@ -1,5 +1,9 @@
 # celeryconfig.py
 import os
+from app.otel import setup_opentelemetry
+
+# Инициализация OTel для воркера
+setup_opentelemetry(service_name="celery-worker")
 
 broker_url = os.environ.get("BROKER_URL", "redis://redis:6379")
 result_backend = os.environ.get("RESULT_BACKEND", "redis://redis:6379")

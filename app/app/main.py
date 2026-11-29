@@ -1,25 +1,28 @@
 import asyncio
-import os
 import logging
-
-from fastapi import FastAPI, Depends, HTTPException
-from fastapi.responses import HTMLResponse
+import os
 from enum import Enum
-from pydantic import BaseModel
+from pprint import pprint
 from typing import Any, Union
-from sqlalchemy.orm import Session
 
 from celery.result import AsyncResult
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
+from pydantic import BaseModel
+from sqlalchemy.orm import Session
+
+from app.otel import setup_opentelemetry
+
+from . import crud, models, schemas
+from .database import SessionLocal, engine
 from .tasks import (
-    create_short_task,
-    create_medium_task,
-    create_long_task,
     app as celery_app,
 )
-
-from pprint import pprint
-from .database import SessionLocal, engine
-from . import crud, models, schemas
+from .tasks import (
+    create_long_task,
+    create_medium_task,
+    create_short_task,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -28,6 +31,7 @@ models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
 
+setup_opentelemetry(app, service_name="fastapi-backend")
 print(f"PID[{os.getpid()}] app")
 
 class BackgroundService:
