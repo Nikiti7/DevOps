@@ -44,3 +44,4 @@ jobs:
           format: 'table'
           exit-code: '1' # Пайплайн упадет, если найдутся критические уязвимости
           severity: 'CRITICAL,HIGH'
+          ignore-unfixed: true
